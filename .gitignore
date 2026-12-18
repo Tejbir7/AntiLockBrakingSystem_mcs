@@ -1,0 +1,15 @@
+# MATLAB / Simulink generated files
+*.asv
+*.m~
+*.slxc
+*.autosave
+slprj/
+codegen/
+
+# Generated model & figures (recreated by build_abs_model.m and abs_analysis.m)
+abs_mcs.slx
+abs_figures/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
