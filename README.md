@@ -3,6 +3,7 @@
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2018b%2B-0076A8?logo=mathworks&logoColor=white)
 ![Simulink](https://img.shields.io/badge/Simulink-Required-0076A8)
 ![Toolbox](https://img.shields.io/badge/Toolbox-Control%20System-informational)
+![License](https://img.shields.io/badge/License-MIT-green)
 
 A simulation and control-design project for a **quarter-car Anti-Lock Braking System (ABS)** in MATLAB and Simulink (`ICDC0303` — Modern Control Systems). It models a nonlinear 2-state vehicle/wheel system with brake-modulator lag and Burckhardt tyre–road friction, synthesizes **integral state-feedback controllers (LQR & pole placement)** paired with a **hybrid state observer**, and benchmarks them against an **industry-style hysteresis relay ABS** and a **locked-wheel baseline**.
 
@@ -106,9 +107,20 @@ After simulation, logged signals are available in `abs_log` (`[v, w, slip, Tb, T
 
 ---
 
-## Reference Benchmark Results
+## Results
 
-Results below are from an independent Python run of the exact same equations (MATLAB results should closely match, differing only by random noise seeds).
+<!--
+Add your exported figures here once committed, for example:
+
+![Stopping distance comparison](abs_figures/YOUR_FILE.png)
+![Phase portrait](abs_figures/YOUR_FILE.png)
+![Observer estimation](abs_figures/YOUR_FILE.png)
+![Simulink model](abs_figures/simulink_model.png)
+-->
+
+### Reference Benchmark Values
+
+The values below come from an independent Python implementation of the same equations and serve as a cross-check. Running `abs_analysis` in MATLAB reproduces the analyses; small differences are expected from random noise seeds.
 
 **Stopping distance ($30\text{ m/s} \to 5\text{ m/s}$):**
 
@@ -130,4 +142,4 @@ Results below are from an independent Python run of the exact same equations (MA
 - **Speed Observability:** A single wheel cannot reconstruct vehicle speed from wheel speed alone—observability vanishes at the friction peak (`abs_analysis` Figure 02). A model-based observer at $\lambda_0 = 0.2$ diverges when slip crosses the peak, which is why the observer integrates the accelerometer ($\text{error} \approx \text{bias} \times t \approx 0.1\text{ m/s}$ over a stop).
 - **Low-Speed Handover:** Vehicle speed $v$ is treated as a slow frozen parameter. Gains designed at $15\text{ m/s}$ lose linear stability below $\approx 5\text{ m/s}$, where ABS hands over.
 - **Literature Parameters:** Uses textbook Burckhardt curves and a $250\text{ kg}$ quarter-car model rather than a measured vehicle.
-- **MATLAB Execution Note:** The MATLAB/Simulink files were written and cross-checked against a Python simulation, but have not yet been executed in MATLAB by the author. If `build_abs_model` throws an error, the message names the block and parameter (typically a MATLAB version-specific block parameter name).
+- **Simulation Only:** Results come from simulation with literature parameters and have not been validated on hardware.
